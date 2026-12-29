@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Study Space · Choose Your Engineering Level</title>
-  <meta name="description" content="Study Space — Structured summaries, English video lessons, progressive MCQs, and past exam PDFs for Year 1–4 Engineering students." />
+  <title>Study Space · Engineering Hub (Levels 100–400)</title>
+  <meta name="description" content="Study Space — Built on the Petrochemical Engineering curriculum for Chemical Engineering, Petroleum Engineering, and related engineering programs. Structured summaries, KaTeX formulas, English video lessons, progressive MCQs, and past exam papers across Levels 100–400." />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -12,7 +12,8 @@
   <style>
     :root {
       --bg: #f6f8fc;
-      --card: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
       --ink: #0f172a;
       --muted: #475569;
       --subtle: #64748b;
@@ -20,16 +21,17 @@
       --blue: #2563eb;
       --blue-hover: #1d4ed8;
       --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
       --indigo: #4f46e5;
       --green: #059669;
       --green-soft: #ecfdf5;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.22);
+      --shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.2);
+      --shadow-lg: 0 22px 48px -22px rgba(37, 99, 235, 0.22);
     }
     html.dark {
       --bg: #0b1120;
-      --card: #111827;
+      --surface: #111827;
+      --surface-soft: #1e293b;
       --ink: #f1f5f9;
       --muted: #94a3b8;
       --subtle: #64748b;
@@ -37,29 +39,34 @@
       --blue: #3b82f6;
       --blue-hover: #2563eb;
       --blue-soft: rgba(59, 130, 246, 0.14);
+      --blue-border: rgba(59, 130, 246, 0.35);
       --indigo: #6366f1;
       --green: #10b981;
       --green-soft: rgba(16, 185, 129, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.6);
+      --shadow: 0 16px 38px -18px rgba(0, 0, 0, 0.58);
+      --shadow-lg: 0 22px 50px -20px rgba(0, 0, 0, 0.72);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(79, 70, 229, 0.07), transparent 36%),
+        var(--bg);
       color: var(--ink);
       display: flex;
       flex-direction: column;
       transition: background 0.2s ease, color 0.2s ease;
     }
+
+    /* Header */
     header {
-      max-width: 1040px;
+      max-width: 1080px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px 20px 8px;
+      padding: 18px 20px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -70,401 +77,762 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--ink);
+      color: inherit;
     }
     .brand-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      display: grid;
+      place-items: center;
       color: #fff;
       font-weight: 800;
       font-size: 18px;
-      box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.7);
+      overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
     }
-    .brand-icon img { width: 100%; height: 100%; border-radius: 12px; object-fit: cover; display: block; }
-    .brand-title { font-size: 18px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 12.5px; color: var(--muted); }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub { font-size: 12px; color: var(--subtle); font-weight: 500; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
     .theme-btn {
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--surface);
       color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
     }
     .theme-btn:hover { border-color: var(--blue); }
+
+    /* Main container */
     main {
-      max-width: 1040px;
+      max-width: 1080px;
       width: 100%;
       margin: 0 auto;
-      padding: 28px 20px 56px;
+      padding: 16px 20px 44px;
       flex: 1;
     }
+
+    /* Hero */
     .hero {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 30px;
+      max-width: 720px;
+      margin: 8px auto 22px;
     }
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--blue-soft);
-      color: var(--blue);
-      padding: 6px 14px;
+      gap: 7px;
+      padding: 6px 13px;
       border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
     }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 4.5vw, 44px);
-      line-height: 1.12;
+    .hero h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.1;
       letter-spacing: -0.03em;
+      margin: 0 0 12px;
+      font-weight: 850;
     }
     .hero p {
-      margin: 0;
-      font-size: 16px;
+      margin: 0 auto;
+      font-size: clamp(14.5px, 1.9vw, 16.5px);
+      line-height: 1.6;
       color: var(--muted);
-      line-height: 1.55;
+      max-width: 650px;
     }
+    .hero p strong { color: var(--ink); font-weight: 700; }
+
+    /* Resume banner */
     .resume-bar {
       display: none;
-      max-width: 560px;
-      margin: 0 auto 24px;
-      background: var(--blue-soft);
-      border: 1px solid rgba(37, 99, 235, 0.25);
-      border-radius: 14px;
+      max-width: 760px;
+      margin: 0 auto 22px;
       padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 14px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
     }
     .resume-bar.show { display: flex; }
     .resume-bar a {
-      background: var(--blue);
       color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
+      background: var(--blue);
       padding: 7px 14px;
-      border-radius: 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 12.5px;
+      text-decoration: none;
       white-space: nowrap;
     }
+    .resume-bar a:hover { background: var(--blue-hover); }
+
+    /* Interactive quick level chooser prompt */
+    .chooser-card {
+      max-width: 820px;
+      margin: 0 auto 26px;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .chooser-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 0 0 4px;
+    }
+    .chooser-sub {
+      font-size: 12.5px;
+      color: var(--subtle);
+      margin: 0 0 14px;
+    }
+    .chooser-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .level-pill-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 13px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+    }
+    .level-pill-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -14px rgba(37, 99, 235, 0.45);
+    }
+    .level-pill-btn .lp-level {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue);
+    }
+    .level-pill-btn .lp-year {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .level-pill-btn .lp-meta {
+      font-size: 11px;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+
+    /* Platform-wide scale proof bar */
+    .proof-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 28px;
+    }
+    .proof-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .proof-num {
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+    .proof-label {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    /* Section headings */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 14px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    /* Level cards grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--blue); }
-    .card.live {
-      border-color: rgba(37, 99, 235, 0.45);
-      background: linear-gradient(180deg, var(--blue-soft) 0%, var(--card) 58%);
+    .card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
     }
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
     .yr-badge {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--blue-soft);
       color: var(--blue);
     }
-    .status {
-      font-size: 11.5px;
+    .status-live {
+      font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      background: var(--green-soft);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    .status.live { background: var(--green-soft); color: var(--green); }
-    .status.soon { background: var(--amber-soft); color: var(--amber); }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 24px;
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
     .card p {
-      margin: 0 0 18px;
-      font-size: 14.5px;
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
       color: var(--muted);
+    }
+    .highlights {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-bottom: 12px;
       line-height: 1.5;
     }
+    .highlights strong { color: var(--ink); font-weight: 650; }
     .stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 6px;
     }
     .chip {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--ink);
+      background: var(--surface-soft);
+      color: var(--muted);
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       width: 100%;
-      padding: 13px 18px;
+      padding: 12px 16px;
       border-radius: 12px;
-      font-size: 14.5px;
+      border: none;
+      font-size: 13.5px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      background: var(--blue);
+      color: #fff;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-primary:hover { background: var(--blue-hover); }
-    .btn-secondary {
-      background: var(--bg);
+    .btn:hover { background: var(--blue-hover); }
+    .btn-ghost {
+      background: var(--surface);
       color: var(--ink);
-      border-color: var(--border);
+      border: 1px solid var(--border);
     }
-    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
-    footer {
-      max-width: 1040px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 18px 20px 30px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
+    .btn-ghost:hover { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+
+    /* What's Inside strip */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .feature-card h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--muted);
     }
-    footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
 
-    /* Waitlist Modal */
+    /* Program request banner */
+    .program-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .program-bar h3 {
+      margin: 0 0 3px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .program-bar p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .program-bar .btn { width: auto; padding: 10px 16px; font-size: 13px; white-space: nowrap; }
+
+    /* Footer */
+    footer {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    /* Modal */
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.56);
       backdrop-filter: blur(4px);
-      z-index: 50;
+      z-index: 60;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
       width: 100%;
-      max-width: 430px;
-      padding: 26px;
-      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.45);
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
     }
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .modal h3 { margin: 0; font-size: 20px; }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
     .close-btn {
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--subtle);
       font-size: 22px;
-      cursor: pointer;
       line-height: 1;
-      padding: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
     }
-    .modal p { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
-    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
-    input, select {
+    .modal p { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .modal label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; }
+    .modal input, .modal select {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink);
-      font-size: 14px;
-      margin-bottom: 14px;
-      outline: none;
+      font: inherit;
+      font-size: 13.5px;
     }
-    input:focus, select:focus { border-color: var(--blue); }
-    .msg { font-size: 13px; margin-top: 10px; min-height: 18px; text-align: center; }
-    .msg.ok { color: var(--green); font-weight: 600; }
-    .msg.err { color: #dc2626; font-weight: 600; }
-    @media (max-width: 720px) {
+    .modal .btn { margin-top: 16px; }
+    .msg { margin-top: 10px; font-size: 12.5px; font-weight: 600; text-align: center; min-height: 18px; }
+    .msg.ok { color: var(--green); }
+    .msg.err { color: #dc2626; }
+
+    /* Auto-redirect overlay (only shown when routing returning signed-in member) */
+    .redirect-toast {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--bg);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+      padding: 24px;
+    }
+    .redirect-toast.show { display: flex; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 3px solid var(--border);
+      border-top-color: var(--blue);
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 820px) {
+      .chooser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .proof-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid { grid-template-columns: 1fr; }
-      .resume-bar { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      main { padding: 12px 14px 36px; }
+      header { padding: 14px 14px 6px; }
+      .chooser-card { padding: 16px 14px; }
+      .card { padding: 18px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .program-bar .btn { width: 100%; }
     }
   </style>
 </head>
 <body>
 
+<div class="redirect-toast" id="redirectToast" aria-live="polite">
+  <div class="spinner"></div>
+  <div style="font-size:15px;font-weight:750;" id="redirectLabel">Opening your Study Space…</div>
+  <a href="./?hub=1" style="font-size:12.5px;color:var(--blue);font-weight:600;text-decoration:none;">Choose a different level</a>
+</div>
+
 <header>
-  <a class="brand" href="./">
+  <a class="brand" href="./?hub=1">
     <div class="brand-icon">
       <img src="./assets/icon-192.png" alt="Study Space" onerror="this.style.display='none';this.parentElement.textContent='S';" />
     </div>
     <div>
       <div class="brand-title">Study Space</div>
-      <div class="brand-sub">Engineering Platform · Levels 100–400</div>
+      <div class="brand-sub">Engineering Hub · Levels 100–400</div>
     </div>
   </a>
-  <button class="theme-btn" id="themeToggle" type="button">Dark</button>
+  <div class="header-actions">
+    <button class="theme-btn" id="themeToggle" type="button">Dark</button>
+  </div>
 </header>
 
 <main>
   <section class="hero">
-    <div class="pill">Year 1–4 Engineering Hub</div>
+    <div class="pill">Petrochemical · Chemical · Petroleum · Engineering</div>
     <h1>Choose Your Engineering Level</h1>
-    <p>One clean study platform for structured summaries, core formulas, curated English videos, progressive MCQs, and past exam PDFs.</p>
+    <p>Created based on the <strong>Petrochemical Engineering</strong> student curriculum — ideal for <strong>Chemical Engineering</strong>, <strong>Petroleum Engineering</strong>, and other engineering programs sharing core courses.</p>
   </section>
 
+  <!-- Interactive Level Question (saves choice & routes directly) -->
+  <section class="chooser-card" id="levelChooser" aria-label="Select your current engineering level">
+    <div class="chooser-title">What is your engineering level?</div>
+    <p class="chooser-sub">Select your level below to go straight to your study workspace.</p>
+    <div class="chooser-grid">
+      <a class="level-pill-btn" href="./y1/" data-level="y1">
+        <span class="lp-level">Level 100</span>
+        <span class="lp-year">Year 1</span>
+        <span class="lp-meta">15 courses · 197 lessons</span>
+      </a>
+      <a class="level-pill-btn" href="./y2/" data-level="y2">
+        <span class="lp-level">Level 200</span>
+        <span class="lp-year">Year 2</span>
+        <span class="lp-meta">15 courses · 120 lessons</span>
+      </a>
+      <a class="level-pill-btn" href="./y3/" data-level="y3">
+        <span class="lp-level">Level 300</span>
+        <span class="lp-year">Year 3</span>
+        <span class="lp-meta">17 courses · 136 lessons</span>
+      </a>
+      <a class="level-pill-btn" href="./y4/" data-level="y4">
+        <span class="lp-level">Level 400</span>
+        <span class="lp-year">Year 4</span>
+        <span class="lp-meta">11 courses · 88 lessons</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Returning student banner (shown if a level was previously picked) -->
   <div class="resume-bar" id="resumeBar">
-    <span>Welcome back! Pick up where you left off in <strong>Year 1</strong>.</span>
+    <span>Welcome back! Continue studying in <strong>Year 1</strong>.</span>
     <a href="./y1/">Continue to Year 1 →</a>
   </div>
 
+  <!-- Platform-wide proof strip -->
+  <section class="proof-bar" aria-label="Study Space library totals">
+    <div class="proof-item">
+      <div class="proof-num">58</div>
+      <div class="proof-label">Courses Across 4 Years</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">541</div>
+      <div class="proof-label">Structured Lessons</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">16,230</div>
+      <div class="proof-label">Progressive MCQs</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">1,082</div>
+      <div class="proof-label">Curated English Videos</div>
+    </div>
+  </section>
+
+  <!-- Full Year 1–4 overview cards -->
+  <div class="section-head">
+    <h2>Explore All Levels</h2>
+    <p>Semester 1 &amp; Semester 2 covered from Level 100 through Level 400</p>
+  </div>
+
   <section class="grid">
-    <!-- YEAR 1 (LIVE) -->
-    <article class="card live">
+    <!-- YEAR 1 -->
+    <article class="card">
       <div>
         <div class="card-top">
           <span class="yr-badge">Level 100 · Year 1</span>
-          <span class="status live">● Live Now</span>
+          <span class="status-live">● Live Now</span>
         </div>
-        <h2>Year 1 Engineering</h2>
-        <p>Built around the Petrochemical Engineering Year 1 curriculum — ideal for Chemical Engineering and all engineering programs sharing core courses.</p>
+        <h3>Year 1 Engineering</h3>
+        <p>Core first-year foundation built on the Petrochemical Engineering curriculum — ideal for Chemical, Petroleum, and general engineering programs.</p>
+        <div class="highlights"><strong>Key courses:</strong> Calculus, Algebra, Applied Electricity, Organic &amp; Inorganic Chemistry, General Physics, Technical Drawing</div>
         <div class="stats">
           <span class="chip">15 Courses</span>
           <span class="chip">197 Lessons</span>
           <span class="chip">5,910 MCQs</span>
-          <span class="chip">394 English Videos</span>
+          <span class="chip">394 Videos</span>
         </div>
       </div>
-      <a class="btn btn-primary" href="./y1/" id="openY1">Open Year 1 Study Space →</a>
+      <a class="btn" href="./y1/" data-level="y1">Open Year 1 Study Space →</a>
     </article>
 
-    <!-- YEAR 2 (LIVE) -->
-    <article class="card live">
+    <!-- YEAR 2 -->
+    <article class="card">
       <div>
         <div class="card-top">
           <span class="yr-badge">Level 200 · Year 2</span>
-          <span class="status live">● Live Now</span>
+          <span class="status-live">● Live Now</span>
         </div>
-        <h2>Year 2 Engineering</h2>
-        <p>Complete Petrochemical &amp; Chemical Engineering Year 2 curriculum across Semester 1 &amp; 2 with summaries, KaTeX formulas, quizzes, videos, and exam PDFs.</p>
+        <h3>Year 2 Engineering</h3>
+        <p>Second-year core engineering science across Semester 1 &amp; 2 with concise summaries, typeset formulas, practice questions, videos, and past papers.</p>
+        <div class="highlights"><strong>Key courses:</strong> Fluid Mechanics, Engineering Thermodynamics, Material &amp; Energy Balances, Analytical Chemistry, Differential Equations</div>
         <div class="stats">
           <span class="chip">15 Courses</span>
           <span class="chip">120 Lessons</span>
           <span class="chip">3,600 MCQs</span>
-          <span class="chip">240 English Videos</span>
+          <span class="chip">240 Videos</span>
         </div>
       </div>
-      <a class="btn btn-primary" href="./y2/" id="openY2">Open Year 2 Study Space →</a>
+      <a class="btn" href="./y2/" data-level="y2">Open Year 2 Study Space →</a>
     </article>
 
-    <!-- YEAR 3 (COMING SOON) -->
+    <!-- YEAR 3 -->
     <article class="card">
       <div>
         <div class="card-top">
           <span class="yr-badge">Level 300 · Year 3</span>
-          <span class="status soon">Coming Soon</span>
+          <span class="status-live">● Live Now</span>
         </div>
-        <h2>Year 3 Engineering</h2>
-        <p>Upper-level engineering modules, worked problem sets, and structured exam preparation prioritized by student demand.</p>
+        <h3>Year 3 Engineering</h3>
+        <p>Complete third-year core courses and electives across Semester 1 &amp; 2, tailored for Petrochemical, Chemical, and Petroleum Engineering students.</p>
+        <div class="highlights"><strong>Key courses:</strong> Separation Processes, Reaction Engineering, Process Dynamics, Petrochemical Technology, Heat &amp; Mass Transfer</div>
         <div class="stats">
-          <span class="chip">Waitlist Open</span>
-          <span class="chip">Early Access Alerts</span>
+          <span class="chip">17 Courses</span>
+          <span class="chip">136 Lessons</span>
+          <span class="chip">4,080 MCQs</span>
+          <span class="chip">272 Videos</span>
         </div>
       </div>
-      <button class="btn btn-secondary" type="button" data-waitlist="y3" data-label="Year 3 (Level 300)">Join Year 3 Waitlist</button>
+      <a class="btn" href="./y3/" data-level="y3">Open Year 3 Study Space →</a>
     </article>
 
-    <!-- YEAR 4 (COMING SOON) -->
+    <!-- YEAR 4 -->
     <article class="card">
       <div>
         <div class="card-top">
           <span class="yr-badge">Level 400 · Year 4</span>
-          <span class="status soon">Coming Soon</span>
+          <span class="status-live">● Live Now</span>
         </div>
-        <h2>Year 4 Engineering</h2>
-        <p>Final-year engineering revision modules, exam practice banks, and curated reference folders — vote to prioritize your level.</p>
+        <h3>Year 4 Engineering</h3>
+        <p>Final-year capstone, design, and specialized electives across Semester 1 &amp; 2 with detailed summaries, worked equations, MCQs, and past papers.</p>
+        <div class="highlights"><strong>Key courses:</strong> Process Design &amp; Economics, Process Control, Catalysis, Corrosion Engineering, Fuel &amp; Combustion Technology</div>
         <div class="stats">
-          <span class="chip">Waitlist Open</span>
-          <span class="chip">Early Access Alerts</span>
+          <span class="chip">11 Courses</span>
+          <span class="chip">88 Lessons</span>
+          <span class="chip">2,640 MCQs</span>
+          <span class="chip">176 Videos</span>
         </div>
       </div>
-      <button class="btn btn-secondary" type="button" data-waitlist="y4" data-label="Year 4 (Level 400)">Join Year 4 Waitlist</button>
+      <a class="btn" href="./y4/" data-level="y4">Open Year 4 Study Space →</a>
     </article>
+  </section>
+
+  <!-- What's inside strip -->
+  <div class="section-head">
+    <h2>What's Inside Every Level</h2>
+    <p>Consistent, distraction-light workflow from first lecture review to exam day</p>
+  </div>
+  <section class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">≡</div>
+      <h3>Structured Summaries</h3>
+      <p>Clear lesson overviews and crisp bulleted concepts organized by course and semester for fast revision.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">∑</div>
+      <h3>Core Formulas &amp; Rules</h3>
+      <p>Cleanly typeset KaTeX equations and key engineering rules ready to scan on phone, tablet, or desktop.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">▷</div>
+      <h3>Curated Video Lessons</h3>
+      <p>Hand-picked English walkthroughs mapped lesson by lesson to reinforce tough derivations and concepts.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✓</div>
+      <h3>MCQs &amp; Exam Practice</h3>
+      <p>30 progressive questions per lesson with explanations, a timed exam simulator, and organized past papers.</p>
+    </div>
+  </section>
+
+  <!-- Request another engineering program -->
+  <section class="program-bar">
+    <div>
+      <h3>Studying a different engineering program?</h3>
+      <p>Let us know your department and we'll prioritize expanding shared courses and specialized modules next.</p>
+    </div>
+    <button class="btn btn-ghost" type="button" id="openRequestBtn">Request Your Program</button>
   </section>
 </main>
 
 <footer>
-  <span>Study Space · Built for Engineering Students</span>
-  <span>Need full access? <a href="https://chariow.ly/GZ3GY9FMGU" target="_blank" rel="noopener noreferrer">Get License on Chariow</a></span>
+  <span>Study Space · Built on the Petrochemical Engineering curriculum</span>
+  <span>Ideal for Chemical, Petroleum &amp; related engineering programs</span>
 </footer>
 
-<!-- Waitlist Modal -->
-<div class="modal-bg" id="waitlistModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<!-- Program Request Modal -->
+<div class="modal-bg" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <div class="modal-head">
-      <h3 id="modalTitle">Join Waitlist</h3>
+      <h3 id="modalTitle">Request Your Program</h3>
       <button class="close-btn" id="closeModal" type="button" aria-label="Close">&times;</button>
     </div>
-    <p id="modalDesc">Be the first to know when this level launches.</p>
-    <form id="waitlistForm">
-      <label for="wlProgram">Engineering Program</label>
-      <select id="wlProgram" required>
-        <option value="Petrochemical Engineering">Petrochemical Engineering</option>
+    <p>Tell us your engineering program and level so we can keep expanding Study Space for your coursework.</p>
+    <form id="requestForm">
+      <label for="reqProgram">Engineering Program</label>
+      <select id="reqProgram" required>
+        <option value="Petroleum Engineering">Petroleum Engineering</option>
         <option value="Chemical Engineering">Chemical Engineering</option>
-        <option value="Electrical / Electronic Engineering">Electrical / Electronic Engineering</option>
         <option value="Mechanical Engineering">Mechanical Engineering</option>
+        <option value="Electrical / Electronic Engineering">Electrical / Electronic Engineering</option>
         <option value="Civil Engineering">Civil Engineering</option>
         <option value="Computer Engineering">Computer Engineering</option>
+        <option value="Geological / Materials Engineering">Geological / Materials Engineering</option>
         <option value="Other Engineering Program">Other Engineering Program</option>
       </select>
-      <label for="wlEmail">Email Address</label>
-      <input type="email" id="wlEmail" placeholder="you@example.com" required />
-      <label for="wlWhatsapp">WhatsApp Number (optional)</label>
-      <input type="tel" id="wlWhatsapp" placeholder="+233..." />
-      <button class="btn btn-primary" type="submit" id="wlSubmit">Notify Me on Launch</button>
-      <div class="msg" id="wlMsg"></div>
+      <label for="reqLevel">Current Level</label>
+      <select id="reqLevel" required>
+        <option value="y1">Level 100 · Year 1</option>
+        <option value="y2">Level 200 · Year 2</option>
+        <option value="y3">Level 300 · Year 3</option>
+        <option value="y4">Level 400 · Year 4</option>
+      </select>
+      <label for="reqEmail">Email Address</label>
+      <input type="email" id="reqEmail" placeholder="you@example.com" required />
+      <label for="reqWhatsapp">WhatsApp Number (optional)</label>
+      <input type="tel" id="reqWhatsapp" placeholder="+233..." />
+      <button class="btn" type="submit" id="reqSubmit">Submit Request</button>
+      <div class="msg" id="reqMsg"></div>
     </form>
   </div>
 </div>
@@ -473,6 +841,9 @@
 <script>
   const SUPABASE_URL = 'https://opgwqndokijqiumoxmiu.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ezOo3URj8uDQ1Dwx5u-JGA_HCW-kvDQ';
+  const LEVEL_LABELS = { y1: 'Year 1', y2: 'Year 2', y3: 'Year 3', y4: 'Year 4' };
+  const VALID_LEVELS = new Set(['y1', 'y2', 'y3', 'y4']);
+
   let sbClient = null;
   if (window.supabase && window.supabase.createClient) {
     sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -492,80 +863,133 @@
   } catch (e) {}
   themeBtn.addEventListener('click', () => applyTheme(!htmlEl.classList.contains('dark')));
 
-  // Remember preferred level
-  try {
-    const pref = localStorage.getItem('preferredLevel');
-    if (pref === 'y1' || pref === 'y2') {
-      const bar = document.getElementById('resumeBar');
-      const label = pref === 'y2' ? 'Year 2' : 'Year 1';
-      bar.querySelector('strong').textContent = label;
-      const link = bar.querySelector('a');
-      link.setAttribute('href', `./${pref}/`);
-      link.textContent = `Continue to ${label} →`;
-      bar.classList.add('show');
-    }
-  } catch (e) {}
-  document.getElementById('openY1').addEventListener('click', () => {
-    try { localStorage.setItem('preferredLevel', 'y1'); } catch (e) {}
-  });
-  document.getElementById('openY2').addEventListener('click', () => {
-    try { localStorage.setItem('preferredLevel', 'y2'); } catch (e) {}
-  });
-
-  // Waitlist modal logic
-  const modal = document.getElementById('waitlistModal');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalDesc = document.getElementById('modalDesc');
-  const wlMsg = document.getElementById('wlMsg');
-  const wlSubmit = document.getElementById('wlSubmit');
-  let activeYear = 'y3';
-
-  document.querySelectorAll('[data-waitlist]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeYear = btn.getAttribute('data-waitlist');
-      const label = btn.getAttribute('data-label');
-      modalTitle.textContent = 'Join ' + label + ' Waitlist';
-      modalDesc.textContent = 'Get notified as soon as ' + label + ' opens on Study Space.';
-      wlMsg.textContent = '';
-      wlMsg.className = 'msg';
-      modal.classList.add('open');
+  // Persist selected level across both chooser pills and full level cards
+  document.querySelectorAll('[data-level]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const lvl = el.getAttribute('data-level');
+      if (VALID_LEVELS.has(lvl)) {
+        try { localStorage.setItem('preferredLevel', lvl); } catch (e) {}
+      }
     });
   });
 
+  // Check if user intentionally navigated back to the main hub (?hub=1, ?choose=1, or #choose)
+  const params = new URLSearchParams(window.location.search);
+  const stayOnHub = params.get('hub') === '1' || params.get('choose') === '1' || window.location.hash === '#choose';
+
+  function showResumeBar(lvl) {
+    if (!VALID_LEVELS.has(lvl)) return;
+    const bar = document.getElementById('resumeBar');
+    const label = LEVEL_LABELS[lvl];
+    bar.querySelector('strong').textContent = label;
+    const link = bar.querySelector('a');
+    link.setAttribute('href', `./${lvl}/`);
+    link.textContent = `Continue to ${label} →`;
+    bar.classList.add('show');
+  }
+
+  // Show resume banner if user previously picked a level
+  let prefLevel = null;
+  try {
+    const raw = localStorage.getItem('preferredLevel');
+    if (VALID_LEVELS.has(raw)) {
+      prefLevel = raw;
+      showResumeBar(prefLevel);
+    }
+  } catch (e) {}
+
+  // Helper: check local cached unlock status (mirrors Study Space app key convention)
+  function isLocalUnlocked(userId, lvl) {
+    if (!userId) return false;
+    const keyMap = {
+      y1: `studySpaceUnlocked:${userId}`,
+      y2: `studySpaceY2Unlocked:${userId}`,
+      y3: `studySpaceY3Unlocked:${userId}`,
+      y4: `studySpaceY4Unlocked:${userId}`
+    };
+    try {
+      if (lvl && keyMap[lvl] && localStorage.getItem(keyMap[lvl]) === '1') return true;
+      return Object.values(keyMap).some((k) => localStorage.getItem(k) === '1');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Returning members with active access go straight to their saved level
+  // unless they explicitly came back to the main page (?hub=1) or signed out.
+  async function maybeAutoRedirectReturningMember() {
+    if (stayOnHub || !prefLevel || !sbClient) return;
+    try {
+      const { data: sessionData } = await sbClient.auth.getSession();
+      const user = sessionData && sessionData.session ? sessionData.session.user : null;
+      if (!user) return;
+
+      let hasAccess = isLocalUnlocked(user.id, prefLevel);
+      if (!hasAccess) {
+        const { data, error } = await sbClient.rpc('user_has_access');
+        if (!error && data === true) {
+          hasAccess = true;
+          try { const k = prefLevel === 'y1' ? `studySpaceUnlocked:${user.id}` : `studySpace${prefLevel.toUpperCase()}Unlocked:${user.id}`; localStorage.setItem(k, '1'); } catch (e) {}
+        }
+      }
+
+      if (hasAccess && !stayOnHub) {
+        const toast = document.getElementById('redirectToast');
+        document.getElementById('redirectLabel').textContent = `Opening ${LEVEL_LABELS[prefLevel]} Study Space…`;
+        toast.classList.add('show');
+        window.location.replace(`./${prefLevel}/`);
+      }
+    } catch (e) {
+      // Fail softly and leave user on the level chooser
+    }
+  }
+  maybeAutoRedirectReturningMember();
+
+  // Program request modal
+  const modal = document.getElementById('requestModal');
+  const reqMsg = document.getElementById('reqMsg');
+  const reqSubmit = document.getElementById('reqSubmit');
+
+  document.getElementById('openRequestBtn').addEventListener('click', () => {
+    reqMsg.textContent = '';
+    reqMsg.className = 'msg';
+    modal.classList.add('open');
+  });
   function closeModal() { modal.classList.remove('open'); }
   document.getElementById('closeModal').addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-  document.getElementById('waitlistForm').addEventListener('submit', async (e) => {
+  document.getElementById('requestForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    wlMsg.textContent = '';
-    wlMsg.className = 'msg';
-    const program = document.getElementById('wlProgram').value;
-    const email = document.getElementById('wlEmail').value.trim();
-    const whatsapp = document.getElementById('wlWhatsapp').value.trim() || null;
+    reqMsg.textContent = '';
+    reqMsg.className = 'msg';
+    const program = document.getElementById('reqProgram').value;
+    const year_level = document.getElementById('reqLevel').value;
+    const email = document.getElementById('reqEmail').value.trim();
+    const whatsapp = document.getElementById('reqWhatsapp').value.trim() || null;
 
     if (!sbClient) {
-      wlMsg.textContent = 'Could not connect right now. Please try again shortly.';
-      wlMsg.className = 'msg err';
+      reqMsg.textContent = 'Could not connect right now. Please try again shortly.';
+      reqMsg.className = 'msg err';
       return;
     }
-    wlSubmit.disabled = true;
-    wlSubmit.textContent = 'Saving...';
+    reqSubmit.disabled = true;
+    reqSubmit.textContent = 'Sending...';
     const { error } = await sbClient.from('level_waitlist').insert({
       email,
       whatsapp,
       program,
-      year_level: activeYear
+      year_level
     });
-    wlSubmit.disabled = false;
-    wlSubmit.textContent = 'Notify Me on Launch';
+    reqSubmit.disabled = false;
+    reqSubmit.textContent = 'Submit Request';
 
     if (error) {
-      wlMsg.textContent = 'Could not save right now. Make sure the waitlist table is enabled in Supabase.';
-      wlMsg.className = 'msg err';
+      reqMsg.textContent = 'Could not save right now. Please try again later.';
+      reqMsg.className = 'msg err';
     } else {
-      wlMsg.textContent = "You're on the list! We'll notify you at launch.";
-      wlMsg.className = 'msg ok';
+      reqMsg.textContent = 'Request received — thank you for sharing your program!';
+      reqMsg.className = 'msg ok';
       e.target.reset();
     }
   });
