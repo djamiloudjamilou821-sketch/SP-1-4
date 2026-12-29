@@ -623,7 +623,7 @@
       <a class="level-pill-btn" href="./y1/" data-level="y1">
         <span class="lp-level">Level 100</span>
         <span class="lp-year">Year 1</span>
-        <span class="lp-meta">15 courses · 197 lessons</span>
+        <span class="lp-meta">15 courses · 196 lessons</span>
       </a>
       <a class="level-pill-btn" href="./y2/" data-level="y2">
         <span class="lp-level">Level 200</span>
@@ -656,15 +656,15 @@
       <div class="proof-label">Courses Across 4 Years</div>
     </div>
     <div class="proof-item">
-      <div class="proof-num">541</div>
+      <div class="proof-num">540</div>
       <div class="proof-label">Structured Lessons</div>
     </div>
     <div class="proof-item">
-      <div class="proof-num">16,230</div>
+      <div class="proof-num">16,200</div>
       <div class="proof-label">Progressive MCQs</div>
     </div>
     <div class="proof-item">
-      <div class="proof-num">1,082</div>
+      <div class="proof-num">1,080</div>
       <div class="proof-label">Curated English Videos</div>
     </div>
   </section>
@@ -688,9 +688,9 @@
         <div class="highlights"><strong>Key courses:</strong> Calculus, Algebra, Applied Electricity, Organic &amp; Inorganic Chemistry, General Physics, Technical Drawing</div>
         <div class="stats">
           <span class="chip">15 Courses</span>
-          <span class="chip">197 Lessons</span>
-          <span class="chip">5,910 MCQs</span>
-          <span class="chip">394 Videos</span>
+          <span class="chip">196 Lessons</span>
+          <span class="chip">5,880 MCQs</span>
+          <span class="chip">392 Videos</span>
         </div>
       </div>
       <a class="btn" href="./y1/" data-level="y1">Open Year 1 Study Space →</a>
@@ -992,6 +992,35 @@
       reqMsg.className = 'msg ok';
       e.target.reset();
     }
+  });
+
+  // Register root service worker so browsers offer the Install App icon
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    });
+  }
+
+  // Optional Install App button powered by beforeinstallprompt
+  let deferredInstallPrompt = null;
+  const installBtn = document.getElementById('installAppBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.style.display = 'inline-flex';
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (e) {}
+      deferredInstallPrompt = null;
+      installBtn.style.display = 'none';
+    });
+  }
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if (installBtn) installBtn.style.display = 'none';
   });
 </script>
 </body>
