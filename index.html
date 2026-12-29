@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Space · Choose Your Engineering Level</title>
+  <meta name="description" content="Study Space — Structured summaries, English video lessons, progressive MCQs, and past exam PDFs for Year 1–4 Engineering students." />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --indigo: #4f46e5;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.22);
+    }
+    html.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --border: #1e293b;
+      --blue: #3b82f6;
+      --blue-hover: #2563eb;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --indigo: #6366f1;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.6);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    header {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.7);
+      flex-shrink: 0;
+    }
+    .brand-icon img { width: 100%; height: 100%; border-radius: 12px; object-fit: cover; display: block; }
+    .brand-title { font-size: 18px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--blue); }
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      flex: 1;
+    }
+    .hero {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .resume-bar {
+      display: none;
+      max-width: 560px;
+      margin: 0 auto 24px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      border-radius: 14px;
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .resume-bar.show { display: flex; }
+    .resume-bar a {
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .card.live {
+      border-color: rgba(37, 99, 235, 0.45);
+      background: linear-gradient(180deg, var(--blue-soft) 0%, var(--card) 58%);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .yr-badge {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .status {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .status.live { background: var(--green-soft); color: var(--green); }
+    .status.soon { background: var(--amber-soft); color: var(--amber); }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+    footer {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px 30px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Waitlist Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 430px;
+      padding: 26px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.45);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .modal h3 { margin: 0; font-size: 20px; }
+    .close-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
+    .modal p { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--blue); }
+    .msg { font-size: 13px; margin-top: 10px; min-height: 18px; text-align: center; }
+    .msg.ok { color: var(--green); font-weight: 600; }
+    .msg.err { color: #dc2626; font-weight: 600; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .resume-bar { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="./">
+    <div class="brand-icon">
+      <img src="./assets/icon-192.png" alt="Study Space" onerror="this.style.display='none';this.parentElement.textContent='S';" />
+    </div>
+    <div>
+      <div class="brand-title">Study Space</div>
+      <div class="brand-sub">Engineering Platform · Levels 100–400</div>
+    </div>
+  </a>
+  <button class="theme-btn" id="themeToggle" type="button">Dark</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="pill">Year 1–4 Engineering Hub</div>
+    <h1>Choose Your Engineering Level</h1>
+    <p>One clean study platform for structured summaries, core formulas, curated English videos, progressive MCQs, and past exam PDFs.</p>
+  </section>
+
+  <div class="resume-bar" id="resumeBar">
+    <span>Welcome back! Pick up where you left off in <strong>Year 1</strong>.</span>
+    <a href="./y1/">Continue to Year 1 →</a>
+  </div>
+
+  <section class="grid">
+    <!-- YEAR 1 (LIVE) -->
+    <article class="card live">
+      <div>
+        <div class="card-top">
+          <span class="yr-badge">Level 100 · Year 1</span>
+          <span class="status live">● Live Now</span>
+        </div>
+        <h2>Year 1 Engineering</h2>
+        <p>Built around the Petrochemical Engineering Year 1 curriculum — ideal for Chemical Engineering and all engineering programs sharing core courses.</p>
+        <div class="stats">
+          <span class="chip">15 Courses</span>
+          <span class="chip">197 Lessons</span>
+          <span class="chip">5,910 MCQs</span>
+          <span class="chip">394 English Videos</span>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="./y1/" id="openY1">Open Year 1 Study Space →</a>
+    </article>
+
+    <!-- YEAR 2 (LIVE) -->
+    <article class="card live">
+      <div>
+        <div class="card-top">
+          <span class="yr-badge">Level 200 · Year 2</span>
+          <span class="status live">● Live Now</span>
+        </div>
+        <h2>Year 2 Engineering</h2>
+        <p>Complete Petrochemical &amp; Chemical Engineering Year 2 curriculum across Semester 1 &amp; 2 with summaries, KaTeX formulas, quizzes, videos, and exam PDFs.</p>
+        <div class="stats">
+          <span class="chip">15 Courses</span>
+          <span class="chip">120 Lessons</span>
+          <span class="chip">3,600 MCQs</span>
+          <span class="chip">240 English Videos</span>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="./y2/" id="openY2">Open Year 2 Study Space →</a>
+    </article>
+
+    <!-- YEAR 3 (COMING SOON) -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="yr-badge">Level 300 · Year 3</span>
+          <span class="status soon">Coming Soon</span>
+        </div>
+        <h2>Year 3 Engineering</h2>
+        <p>Upper-level engineering modules, worked problem sets, and structured exam preparation prioritized by student demand.</p>
+        <div class="stats">
+          <span class="chip">Waitlist Open</span>
+          <span class="chip">Early Access Alerts</span>
+        </div>
+      </div>
+      <button class="btn btn-secondary" type="button" data-waitlist="y3" data-label="Year 3 (Level 300)">Join Year 3 Waitlist</button>
+    </article>
+
+    <!-- YEAR 4 (COMING SOON) -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="yr-badge">Level 400 · Year 4</span>
+          <span class="status soon">Coming Soon</span>
+        </div>
+        <h2>Year 4 Engineering</h2>
+        <p>Final-year engineering revision modules, exam practice banks, and curated reference folders — vote to prioritize your level.</p>
+        <div class="stats">
+          <span class="chip">Waitlist Open</span>
+          <span class="chip">Early Access Alerts</span>
+        </div>
+      </div>
+      <button class="btn btn-secondary" type="button" data-waitlist="y4" data-label="Year 4 (Level 400)">Join Year 4 Waitlist</button>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>Study Space · Built for Engineering Students</span>
+  <span>Need full access? <a href="https://chariow.ly/GZ3GY9FMGU" target="_blank" rel="noopener noreferrer">Get License on Chariow</a></span>
+</footer>
+
+<!-- Waitlist Modal -->
+<div class="modal-bg" id="waitlistModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Join Waitlist</h3>
+      <button class="close-btn" id="closeModal" type="button" aria-label="Close">&times;</button>
+    </div>
+    <p id="modalDesc">Be the first to know when this level launches.</p>
+    <form id="waitlistForm">
+      <label for="wlProgram">Engineering Program</label>
+      <select id="wlProgram" required>
+        <option value="Petrochemical Engineering">Petrochemical Engineering</option>
+        <option value="Chemical Engineering">Chemical Engineering</option>
+        <option value="Electrical / Electronic Engineering">Electrical / Electronic Engineering</option>
+        <option value="Mechanical Engineering">Mechanical Engineering</option>
+        <option value="Civil Engineering">Civil Engineering</option>
+        <option value="Computer Engineering">Computer Engineering</option>
+        <option value="Other Engineering Program">Other Engineering Program</option>
+      </select>
+      <label for="wlEmail">Email Address</label>
+      <input type="email" id="wlEmail" placeholder="you@example.com" required />
+      <label for="wlWhatsapp">WhatsApp Number (optional)</label>
+      <input type="tel" id="wlWhatsapp" placeholder="+233..." />
+      <button class="btn btn-primary" type="submit" id="wlSubmit">Notify Me on Launch</button>
+      <div class="msg" id="wlMsg"></div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://opgwqndokijqiumoxmiu.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ezOo3URj8uDQ1Dwx5u-JGA_HCW-kvDQ';
+  let sbClient = null;
+  if (window.supabase && window.supabase.createClient) {
+    sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  }
+
+  // Dark / Light theme toggle
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  function applyTheme(dark) {
+    htmlEl.classList.toggle('dark', dark);
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+    try { localStorage.setItem('studySpaceTheme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  try {
+    const saved = localStorage.getItem('studySpaceTheme');
+    if (saved === 'dark') applyTheme(true);
+  } catch (e) {}
+  themeBtn.addEventListener('click', () => applyTheme(!htmlEl.classList.contains('dark')));
+
+  // Remember preferred level
+  try {
+    const pref = localStorage.getItem('preferredLevel');
+    if (pref === 'y1' || pref === 'y2') {
+      const bar = document.getElementById('resumeBar');
+      const label = pref === 'y2' ? 'Year 2' : 'Year 1';
+      bar.querySelector('strong').textContent = label;
+      const link = bar.querySelector('a');
+      link.setAttribute('href', `./${pref}/`);
+      link.textContent = `Continue to ${label} →`;
+      bar.classList.add('show');
+    }
+  } catch (e) {}
+  document.getElementById('openY1').addEventListener('click', () => {
+    try { localStorage.setItem('preferredLevel', 'y1'); } catch (e) {}
+  });
+  document.getElementById('openY2').addEventListener('click', () => {
+    try { localStorage.setItem('preferredLevel', 'y2'); } catch (e) {}
+  });
+
+  // Waitlist modal logic
+  const modal = document.getElementById('waitlistModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const wlMsg = document.getElementById('wlMsg');
+  const wlSubmit = document.getElementById('wlSubmit');
+  let activeYear = 'y3';
+
+  document.querySelectorAll('[data-waitlist]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeYear = btn.getAttribute('data-waitlist');
+      const label = btn.getAttribute('data-label');
+      modalTitle.textContent = 'Join ' + label + ' Waitlist';
+      modalDesc.textContent = 'Get notified as soon as ' + label + ' opens on Study Space.';
+      wlMsg.textContent = '';
+      wlMsg.className = 'msg';
+      modal.classList.add('open');
+    });
+  });
+
+  function closeModal() { modal.classList.remove('open'); }
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+  document.getElementById('waitlistForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    wlMsg.textContent = '';
+    wlMsg.className = 'msg';
+    const program = document.getElementById('wlProgram').value;
+    const email = document.getElementById('wlEmail').value.trim();
+    const whatsapp = document.getElementById('wlWhatsapp').value.trim() || null;
+
+    if (!sbClient) {
+      wlMsg.textContent = 'Could not connect right now. Please try again shortly.';
+      wlMsg.className = 'msg err';
+      return;
+    }
+    wlSubmit.disabled = true;
+    wlSubmit.textContent = 'Saving...';
+    const { error } = await sbClient.from('level_waitlist').insert({
+      email,
+      whatsapp,
+      program,
+      year_level: activeYear
+    });
+    wlSubmit.disabled = false;
+    wlSubmit.textContent = 'Notify Me on Launch';
+
+    if (error) {
+      wlMsg.textContent = 'Could not save right now. Make sure the waitlist table is enabled in Supabase.';
+      wlMsg.className = 'msg err';
+    } else {
+      wlMsg.textContent = "You're on the list! We'll notify you at launch.";
+      wlMsg.className = 'msg ok';
+      e.target.reset();
+    }
+  });
+</script>
+</body>
+</html>
