@@ -1,22 +1,37 @@
 {
-  "name": "Study Space \u00b7 Year 2 Engineering",
+  "id": "./",
+  "name": "Study Space · Year 2 Engineering",
   "short_name": "Study Space Y2",
-  "description": "KNUST Year 2 Petrochemical & Chemical Engineering \u2014 Summaries, KaTeX Formulas, English Videos & Progressive MCQs.",
-  "start_url": "/y2/",
-  "scope": "/y2/",
+  "description": "Summaries, KaTeX formulas, curated English videos, and progressive quizzes for Year 2 Engineering.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#2563eb",
   "icons": [
     {
-      "src": "../icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "../icon-512.png",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
