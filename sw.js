@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-space-hub-v1';
+const CACHE_NAME = 'study-space-hub-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,16 @@ const CORE_ASSETS = [
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
   './assets/favicon-32.png'
+];
+const BYPASS_HOSTS = [
+  'supabase.co',
+  'youtube.com',
+  'youtube-nocookie.com',
+  'youtu.be',
+  'ytimg.com',
+  'chariow.ly',
+  'drive.google.com',
+  'accounts.google.com'
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,6 +41,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (BYPASS_HOSTS.some((h) => url.hostname.endsWith(h))) return;
   if (url.origin !== self.location.origin) return;
   // Let /y1/, /y2/, /y3/, /y4/ handle their own service workers & caches
   if (/^\/y[1-4]\//.test(url.pathname)) return;
@@ -40,8 +51,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
           return res;
         })
         .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
@@ -49,7 +62,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Stale-while-revalidate for static assets (icons, manifest)
   event.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req))
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      }).catch(() => cached);
+      return cached || networkFetch;
+    })
   );
 });

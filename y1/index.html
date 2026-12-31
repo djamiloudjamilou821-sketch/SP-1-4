@@ -2,6 +2,7 @@
 <html lang="en" class="light">
 <head>
   <meta charset="UTF-8" />
+    <meta name="description" content="Study Space Year 1 Engineering — 15 courses, 196 lessons, 5,880 progressive MCQs with step-by-step worked solutions, KaTeX formulas, and 392 curated videos.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Study Space · Year 1 Engineering</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -1689,11 +1690,17 @@
                     <i data-lucide="${picked === item.answer ? 'check-circle-2' : 'x-circle'}" class="w-4 h-4"></i>
                     ${picked === item.answer ? 'Correct!' : `Not quite — Correct answer is ${String.fromCharCode(65 + item.answer)}`}
                   </div>
-                  ${(Array.isArray(item.steps) && item.steps.length >= 2) || splitWorkedSteps(item.exp).length >= 2 ? `
-                    <button data-wskey="${qKey}" class="worked-step-toggle px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-900/70 border border-current/20 text-[11px] font-bold hover:bg-white dark:hover:bg-slate-900 transition">
-                      ${state.showWorkedSteps[qKey] ? 'Hide Worked Steps' : 'Show Worked Steps'}
-                    </button>
-                  ` : ''}
+                  <div class="flex items-center gap-2 flex-wrap">
+                    ${(Array.isArray(item.steps) && item.steps.length >= 2) || splitWorkedSteps(item.exp).length >= 2 ? `
+                      <button data-wskey="${qKey}" class="worked-step-toggle px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-900/70 border border-current/20 text-[11px] font-bold hover:bg-white dark:hover:bg-slate-900 transition">
+                        ${state.showWorkedSteps[qKey] ? 'Hide Worked Steps' : 'Show Worked Steps'}
+                      </button>
+                    ` : ''}
+                    <a href="${buildAskChatGPTUrl(course, lesson, item, picked)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-[11px] font-bold hover:opacity-90 transition shadow-sm" title="Open this question in ChatGPT for a deeper explanation">
+                      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
+                      Ask ChatGPT
+                    </a>
+                  </div>
                 </div>
                 <p class="text-xs sm:text-sm opacity-90">${formatRichMath(item.exp)}</p>
                 ${state.showWorkedSteps[qKey] ? `
@@ -2853,6 +2860,27 @@
         if (redacted !== firstSentence) return `Hint: ${redacted}`;
       }
       return 'Identify the governing rule or equation for this concept, check the units/signs carefully, and eliminate the obviously wrong options first.';
+    }
+
+    function buildAskChatGPTUrl(courseObj, lessonObj, item, pickedIdx) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const optLines = (item.options || []).map((o, i) => `${letters[i] || (i + 1)}) ${o}`).join('\n');
+      const correctLetter = letters[item.answer] || String(item.answer + 1);
+      const correctText = (item.options && item.options[item.answer]) ? `${correctLetter}) ${item.options[item.answer]}` : correctLetter;
+      const userLine = (pickedIdx !== undefined && pickedIdx !== null && item.options && item.options[pickedIdx] !== undefined)
+        ? `\nMy answer: ${letters[pickedIdx] || (pickedIdx + 1)}) ${item.options[pickedIdx]}`
+        : '';
+      const stepsLine = (Array.isArray(item.steps) && item.steps.length)
+        ? `\nWorked steps shown:\n${item.steps.map((s, idx) => `${idx + 1}. ${s}`).join('\n')}`
+        : (item.exp ? `\nExplanation shown: ${item.exp}` : '');
+      const prompt = [
+        `I'm studying ${courseObj ? courseObj.code : 'Engineering'} (${lessonObj ? lessonObj.title : 'Quiz Practice'}). Please explain this question step by step in simple, clear terms so I fully understand it${pickedIdx !== undefined && pickedIdx !== item.answer ? ' and why my answer was wrong' : ''}:`,
+        '',
+        `Question: ${item.q}`,
+        `Options:\n${optLines}${userLine}`,
+        `Correct answer: ${correctText}${stepsLine}`
+      ].join('\n');
+      return `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
     }
 
     function splitWorkedSteps(expText) {
