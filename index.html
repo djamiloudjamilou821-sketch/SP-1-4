@@ -784,58 +784,12 @@
       <p>30 progressive questions per lesson with explanations, a timed exam simulator, and organized past papers.</p>
     </div>
   </section>
-
-  <!-- Request another engineering program -->
-  <section class="program-bar">
-    <div>
-      <h3>Studying a different engineering program?</h3>
-      <p>Let us know your department and we'll prioritize expanding shared courses and specialized modules next.</p>
-    </div>
-    <button class="btn btn-ghost" type="button" id="openRequestBtn">Request Your Program</button>
-  </section>
 </main>
 
 <footer>
   <span>Study Space · Built on the Petrochemical Engineering curriculum</span>
   <span>Ideal for Chemical, Petroleum &amp; related engineering programs</span>
 </footer>
-
-<!-- Program Request Modal -->
-<div class="modal-bg" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <div class="modal-head">
-      <h3 id="modalTitle">Request Your Program</h3>
-      <button class="close-btn" id="closeModal" type="button" aria-label="Close">&times;</button>
-    </div>
-    <p>Tell us your engineering program and level so we can keep expanding Study Space for your coursework.</p>
-    <form id="requestForm">
-      <label for="reqProgram">Engineering Program</label>
-      <select id="reqProgram" required>
-        <option value="Petroleum Engineering">Petroleum Engineering</option>
-        <option value="Chemical Engineering">Chemical Engineering</option>
-        <option value="Mechanical Engineering">Mechanical Engineering</option>
-        <option value="Electrical / Electronic Engineering">Electrical / Electronic Engineering</option>
-        <option value="Civil Engineering">Civil Engineering</option>
-        <option value="Computer Engineering">Computer Engineering</option>
-        <option value="Geological / Materials Engineering">Geological / Materials Engineering</option>
-        <option value="Other Engineering Program">Other Engineering Program</option>
-      </select>
-      <label for="reqLevel">Current Level</label>
-      <select id="reqLevel" required>
-        <option value="y1">Level 100 · Year 1</option>
-        <option value="y2">Level 200 · Year 2</option>
-        <option value="y3">Level 300 · Year 3</option>
-        <option value="y4">Level 400 · Year 4</option>
-      </select>
-      <label for="reqEmail">Email Address</label>
-      <input type="email" id="reqEmail" placeholder="you@example.com" required />
-      <label for="reqWhatsapp">WhatsApp Number (optional)</label>
-      <input type="tel" id="reqWhatsapp" placeholder="+233..." />
-      <button class="btn" type="submit" id="reqSubmit">Submit Request</button>
-      <div class="msg" id="reqMsg"></div>
-    </form>
-  </div>
-</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -945,83 +899,12 @@
   }
   maybeAutoRedirectReturningMember();
 
-  // Program request modal
-  const modal = document.getElementById('requestModal');
-  const reqMsg = document.getElementById('reqMsg');
-  const reqSubmit = document.getElementById('reqSubmit');
-
-  document.getElementById('openRequestBtn').addEventListener('click', () => {
-    reqMsg.textContent = '';
-    reqMsg.className = 'msg';
-    modal.classList.add('open');
-  });
-  function closeModal() { modal.classList.remove('open'); }
-  document.getElementById('closeModal').addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-
-  document.getElementById('requestForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    reqMsg.textContent = '';
-    reqMsg.className = 'msg';
-    const program = document.getElementById('reqProgram').value;
-    const year_level = document.getElementById('reqLevel').value;
-    const email = document.getElementById('reqEmail').value.trim();
-    const whatsapp = document.getElementById('reqWhatsapp').value.trim() || null;
-
-    if (!sbClient) {
-      reqMsg.textContent = 'Could not connect right now. Please try again shortly.';
-      reqMsg.className = 'msg err';
-      return;
-    }
-    reqSubmit.disabled = true;
-    reqSubmit.textContent = 'Sending...';
-    const { error } = await sbClient.from('level_waitlist').insert({
-      email,
-      whatsapp,
-      program,
-      year_level
-    });
-    reqSubmit.disabled = false;
-    reqSubmit.textContent = 'Submit Request';
-
-    if (error) {
-      reqMsg.textContent = 'Could not save right now. Please try again later.';
-      reqMsg.className = 'msg err';
-    } else {
-      reqMsg.textContent = 'Request received — thank you for sharing your program!';
-      reqMsg.className = 'msg ok';
-      e.target.reset();
-    }
-  });
-
-  // Register root service worker so browsers offer the Install App icon
+  // Register root service worker for offline caching
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
     });
   }
-
-  // Optional Install App button powered by beforeinstallprompt
-  let deferredInstallPrompt = null;
-  const installBtn = document.getElementById('installAppBtn');
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    if (installBtn) installBtn.style.display = 'inline-flex';
-  });
-  if (installBtn) {
-    installBtn.addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      try { await deferredInstallPrompt.userChoice; } catch (e) {}
-      deferredInstallPrompt = null;
-      installBtn.style.display = 'none';
-    });
-  }
-  window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    if (installBtn) installBtn.style.display = 'none';
-  });
 </script>
 </body>
 </html>
