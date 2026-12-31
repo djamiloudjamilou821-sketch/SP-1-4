@@ -1,5 +1,5 @@
 /* Study Space Service Worker (v3 — Videos + Summaries + Quizzes + Reset Fix) */
-const CACHE_NAME = 'study-space-y4-v6';
+const CACHE_NAME = 'study-space-y4-v7';
 const APP_SHELL = [
   './',
   './index.html',

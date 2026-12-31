@@ -740,7 +740,11 @@
     }
 
     const CHARIOW_PRODUCT_URL = 'https://chariow.ly/GZ3GY9FMGU';
-    const Y4_PREVIEW_OPEN = false; // Production freemium lock: Lesson 1 free
+    // ACCESS_MODE: change ONLY the word inside the quotes to control lesson locks
+    //   'first_free' = All locked except Lesson 1 of every course (default)
+    //   'all_open'   = All lessons are open (no license key needed)
+    //   'all_locked' = All lessons are locked (even Lesson 1 needs a key)
+    const ACCESS_MODE = 'all_open';
     let hasPaidAccess = false;
     let courseFolders = {};
     let courseFoldersLoaded = false;
@@ -786,10 +790,11 @@
     }
 
     function hasFullAccess() {
-      return Y4_PREVIEW_OPEN || Boolean(currentUser && (hasPaidAccess || (typeof isLocalUnlocked === 'function' && isLocalUnlocked(currentUser.id))));
+      return ACCESS_MODE === 'all_open' || Boolean(currentUser && (hasPaidAccess || (typeof isLocalUnlocked === 'function' && isLocalUnlocked(currentUser.id))));
     }
 
     function isLessonFree(courseId, lessonId) {
+      if (ACCESS_MODE !== 'first_free') return false;
       const c = getCourse(courseId);
       if (!c || !c.lessons || c.lessons.length === 0) return false;
       return c.lessons[0].id === lessonId;
